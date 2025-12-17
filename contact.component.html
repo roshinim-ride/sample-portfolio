@@ -1,0 +1,45 @@
+<section class="container" style="margin-top:16px;">
+  <div class="card" style="padding:16px;">
+    <h2>Contact Me</h2>
+
+    <form (ngSubmit)="submitForm()" #contactForm="ngForm" style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="username"
+        required
+        placeholder="Your Name"
+        class="card"
+        style="padding:10px; border-radius:6px; border:1px solid #e6e6e6;"
+      />
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        placeholder="Your Email"
+        class="card"
+        style="padding:10px; border-radius:6px; border:1px solid #e6e6e6;"
+      />
+
+      <textarea
+        name="message"
+        [(ngModel)]="message"
+        rows="6"
+        placeholder="Message (optional)"
+        class="card"
+        style="padding:10px; border-radius:6px; border:1px solid #e6e6e6;"
+      ></textarea>
+
+      <div style="display:flex; gap:12px; align-items:center;">
+        <button class="btn" type="submit" [disabled]="submitted">
+          {{ submitted ? 'Sending...' : 'Send Message' }}
+        </button>
+        <div *ngIf="username" style="color:#6c757d;font-size:14px;">Typing: {{ username }}</div>
+      </div>
+
+      <p *ngIf="!username && !email" style="color:#d9534f">Please enter name and email to enable submit.</p>
+    </form>
+  </div>
+</section>
